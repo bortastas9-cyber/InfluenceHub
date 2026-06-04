@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfluenceHub Moldova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Outfit', sans-serif; }
+        body { background: linear-gradient(135deg, #000 0%, #1a1a1a 100%); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 252, 0, 0.5)); } 50% { filter: drop-shadow(0 0 40px rgba(255, 252, 0, 0.8)); } }
+        @keyframes tilt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+        .snap-gradient { background: linear-gradient(135deg, #FFFC00 0%, #FFD700 50%, #FFA500 100%); }
+        .snap-gradient-text { background: linear-gradient(135deg, #FFFC00 0%, #FFD700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .snap-card { border-radius: 40px; backdrop-filter: blur(10px); }
+        .snap-btn { border-radius: 32px; font-weight: 900; transition: all 0.3s ease; cursor: pointer; transform: scale(1); }
+        .snap-btn:hover { transform: scale(1.05); box-shadow: 0 15px 50px rgba(255, 252, 0, 0.5); }
+        .snap-btn:active { transform: scale(0.95); }
+
+        .animate-slide-up { animation: slideUp 0.6s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-glow { animation: glow 2s ease-in-out infinite; }
+        .animate-tilt { animation: tilt 3s ease-in-out infinite; }
+
+        html { scroll-behavior: smooth; }
+
+        .text-snap-yellow { color: #FFFC00; }
+        .ghost-emoji { display: inline-block; font-size: 2.5em; animation: float 3s ease-in-out infinite; }
+
+        .neon-box { border: 3px solid #FFFC00; border-radius: 24px; background: rgba(255, 252, 0, 0.05); box-shadow: inset 0 0 20px rgba(255, 252, 0, 0.1), 0 0 20px rgba(255, 252, 0, 0.2); }
+
+        section { position: relative; overflow: hidden; }
+        .snap-shape { position: absolute; opacity: 0.1; pointer-events: none; }
+        .snap-shape-1 { width: 300px; height: 300px; background: radial-gradient(circle, #FFFC00, transparent); border-radius: 50%; top: -100px; right: -100px; }
+        .snap-shape-2 { width: 200px; height: 200px; background: radial-gradient(circle, #FFD700, transparent); border-radius: 50%; bottom: -50px; left: -50px; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+    <div id="app"></div>
+    <script>
+        const translations = {
+            ru: {
+                header: { main: 'Главная', benefits: 'Преимущества', bloggers: 'Каталог', about: 'О нас', faq: 'Вопросы', contact: 'Контакты' },
+                hero: { title1: 'Найдите идеального', title2: 'инфлюенсера для вашей кампании', subtitle: 'Сеть из 24+ проверенных блогеров с аудиторией более 8 миллионов человек', btn1: 'Я — блогер', btn2: 'Мне нужна реклама' },
+                stats: { bloggers: 'Верифицированных блогеров', followers: 'Активных подписчиков', categories: 'Популярных категорий' },
+                benefits: { title: 'Почему выбирают нас', checked: '✓ Все блогеры проверены вручную', fast: '✓ Найдите идеального блогера за минуты', stats: '✓ Полная статистика и аналитика', support: '✓ Поддержка 24/7 на русском языке' },
+                bloggers_section: { title: 'Каталог инфлюенсеров', search: 'Поиск по имени...', platform: 'Платформа', category: 'Тематика', clear: 'Сбросить фильтры', contact: 'Написать' },
+                about: { title: 'О платформе InfluenceHub', desc: 'InfluenceHub — это премиум-платформа для быстрого поиска и подбора проверенных инфлюенсеров. Мы объединяем профессиональных блогеров, которые готовы к сотрудничеству с брендами. Каждый партнёр проходит тщательную верификацию, что гарантирует качество и безопасность любых рекламных кампаний.' },
+                faq: { title: 'Часто задаваемые вопросы', q1: 'Как начать работать с платформой?', a1: 'Зарегистрируйтесь в несколько кликов, выберите роль (блогер или рекламодатель) и начните поиск идеальных партнёров для сотрудничества.', q2: 'Какие социальные сети поддерживаются?', a2: 'Мы работаем с Instagram, YouTube, TikTok и Telegram — самыми популярными платформами для маркетинга и продвижения.', q3: 'Насколько безопасна платформа?', a3: 'Все блогеры в нашей базе проходят обязательную верификацию. Мы проверяем подлинность аккаунтов и качество контента перед добавлением в каталог.', q4: 'Есть ли комиссия или скрытые платежи?', a4: 'Регистрация на платформе полностью бесплатна. Вы платите только за услуги, которые решите использовать.' },
+                contact: { title: 'Присоединитесь к InfluenceHub', telegram: 'Написать в Telegram', email: 'Отправить Email', cta: 'Начните работу прямо сейчас', desc: 'Давайте создадим успешную кампанию вместе!' },
+                register: { blogger: 'Регистрация для блогеров', advertiser: 'Регистрация для компаний', name: 'Полное имя', email_field: 'Email адрес', password: 'Пароль (минимум 6 символов)', confirm: 'Подтвердите пароль', agree: 'Я согласен с условиями использования', submit: 'Создать аккаунт', close: 'Отмена' },
+                footer: '© 2026 InfluenceHub Moldova. Платформа для успешного сотрудничества'
+            },
+            en: {
+                header: { main: 'Home', benefits: 'Why Us', bloggers: 'Catalog', about: 'About', faq: 'Questions', contact: 'Contact' },
+                hero: { title1: 'Connect with the Perfect', title2: 'Influencer for Your Brand', subtitle: 'Access to 24+ verified influencers with a combined reach of 8+ million followers across social media platforms', btn1: 'I\'m a Creator', btn2: 'I\'m Looking for Talent' },
+                stats: { bloggers: 'Verified Creators', followers: 'Total Reach', categories: 'Content Categories' },
+                benefits: { title: 'Why Choose InfluenceHub', checked: '✓ All influencers manually verified', fast: '✓ Find your perfect match in minutes', stats: '✓ Detailed analytics and performance data', support: '✓ 24/7 dedicated customer support' },
+                bloggers_section: { title: 'Influencer Marketplace', search: 'Search by name...', platform: 'Platform', category: 'Content Category', clear: 'Reset All Filters', contact: 'Get in Touch' },
+                about: { title: 'About InfluenceHub', desc: 'InfluenceHub is a premium platform designed to simplify influencer marketing. We connect brands with authentic, verified content creators who are ready to collaborate. Every influencer in our network undergoes rigorous verification to ensure the highest standards of quality and authenticity for your campaigns.' },
+                faq: { title: 'Frequently Asked Questions', q1: 'How do I get started on InfluenceHub?', a1: 'Sign up in just a few clicks, choose your role (creator or brand), and start exploring connections that drive real results for your business.', q2: 'Which platforms do you support?', a2: 'We work with the major platforms: Instagram, YouTube, TikTok, and Telegram — covering all the channels that matter for digital marketing success.', q3: 'How do you ensure platform safety?', a3: 'Every influencer in our catalog goes through mandatory verification. We audit account authenticity, engagement metrics, and content quality to protect your brand.', q4: 'Is there a cost to use InfluenceHub?', a4: 'Registration is completely free. You only pay for the specific services and collaborations you choose to pursue.' },
+                contact: { title: 'Ready to Grow Your Brand?', telegram: 'Message us on Telegram', email: 'Send us an Email', cta: 'Start Your First Campaign Today', desc: 'Let\'s create something amazing together' },
+                register: { blogger: 'Creator Registration', advertiser: 'Brand Registration', name: 'Full Name', email_field: 'Email Address', password: 'Password (minimum 6 characters)', confirm: 'Confirm Password', agree: 'I agree to the Terms of Service', submit: 'Create Account', close: 'Cancel' },
+                footer: '© 2026 InfluenceHub Moldova. Connecting Brands with Creators'
+            },
+            ro: {
+                header: { main: 'Acasă', benefits: 'De ce noi', bloggers: 'Catalog', about: 'Despre', faq: 'Întrebări', contact: 'Contact' },
+                hero: { title1: 'Conectați-vă cu influencerul', title2: 'perfect pentru marca dumneavoastră', subtitle: 'Acces la 24+ influenceri verificați cu o audiență combinată de 8+ milioane urmăritori pe rețelele de socializare', btn1: 'Sunt Creator', btn2: 'Caut Influenceri' },
+                stats: { bloggers: 'Creatori Verificați', followers: 'Audiență Totală', categories: 'Categorii de Conținut' },
+                benefits: { title: 'De ce să alegeți InfluenceHub', checked: '✓ Toți influencerii sunt verificați manual', fast: '✓ Găsiți influencerul potrivit în minute', stats: '✓ Statistici detaliate și date de performanță', support: '✓ Suport pentru clienți 24/7' },
+                bloggers_section: { title: 'Piața Influencerilor', search: 'Căutare după nume...', platform: 'Platformă', category: 'Categorie Conținut', clear: 'Resetați Filtrele', contact: 'Contactare' },
+                about: { title: 'Despre InfluenceHub', desc: 'InfluenceHub este o platformă premium concepută pentru a simplifica marketingul cu influenceri. Conectăm brandurile cu creatori de conținut autentici și verificați, gata să colaboreze. Fiecare influencer din rețeaua noastră trece printr-o verificare riguroasă pentru a asigura standarde înalte de calitate și autenticitate.' },
+                faq: { title: 'Întrebări Frecvent Puse', q1: 'Cum mă înregistrez pe InfluenceHub?', a1: 'Înregistrează-te în doar câțiva pași, alege rolul tău (creator sau brand) și începe să explorezi conexiuni care aduc rezultate reale pentru afacerea ta.', q2: 'Ce platforme suportați?', a2: 'Lucrăm cu platformele principale: Instagram, YouTube, TikTok și Telegram — acoperind toate canalele importante pentru succesul marketingului digital.', q3: 'Cum asigurați siguranța platformei?', a3: 'Fiecare influencer din catalogul nostru trece printr-o verificare obligatorie. Auditez autenticitatea conturilor, metrici de angajament și calitatea conținutului.', q4: 'Există cost pentru a folosi InfluenceHub?', a4: 'Înregistrarea este complet gratuită. Plătiți doar pentru serviciile și colaborările specifice pe care le alegeți.' },
+                contact: { title: 'Gata să Vă Dezvoltați Marca?', telegram: 'Mesaj pe Telegram', email: 'Trimiteți Email', cta: 'Începeți Prima Campanie Azi', desc: 'Să creăm ceva minunat împreună' },
+                register: { blogger: 'Înregistrare Creator', advertiser: 'Înregistrare Brand', name: 'Nume Complet', email_field: 'Adresă Email', password: 'Parolă (minimum 6 caractere)', confirm: 'Confirmați Parola', agree: 'Sunt de acord cu Termenii de Utilizare', submit: 'Creează Cont', close: 'Anulare' },
+                footer: '© 2026 InfluenceHub Moldova. Conectând Branduri cu Creatori'
+            }
+        };
+
+        const bloggers = [
+            { id: 1, name: 'Vlad AutoCars', platform: 'YouTube', followers: 450000, category: 'Авто', price: 800, rating: 4.9, image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 2, name: 'Anya Sports', platform: 'Instagram', followers: 280000, category: 'Спорт', price: 600, rating: 4.8, image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 3, name: 'Dima Gaming', platform: 'TikTok', followers: 1200000, category: 'Игры', price: 1200, rating: 4.7, image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 4, name: 'Elena Tech', platform: 'YouTube', followers: 520000, category: 'Технологии', price: 950, rating: 4.9, image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 5, name: 'Natasha Comedy', platform: 'TikTok', followers: 2100000, category: 'Юмор', price: 1500, rating: 4.9, image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 6, name: 'Pavel Lifestyle', platform: 'Instagram', followers: 390000, category: 'Лайфстайл', price: 900, rating: 4.7, image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 7, name: 'Sergey Cars', platform: 'YouTube', followers: 680000, category: 'Авто', price: 1300, rating: 4.8, image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 8, name: 'Kristina Sports', platform: 'TikTok', followers: 1500000, category: 'Спорт', price: 1400, rating: 4.9, image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 9, name: 'Ivan Gaming Pro', platform: 'YouTube', followers: 750000, category: 'Игры', price: 1100, rating: 4.8, image: 'https://images.unsplash.com/photo-1520764185298-1b434c919abe?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 10, name: 'Olga Beauty', platform: 'Instagram', followers: 650000, category: 'Красота', price: 850, rating: 4.7, image: 'https://images.unsplash.com/photo-1507214159519-287aeef31da5?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 11, name: 'Roman Business', platform: 'Telegram', followers: 320000, category: 'Бизнес', price: 700, rating: 4.6, image: 'https://images.unsplash.com/photo-1537278191042-cc3029b96d30?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 12, name: 'Julia Music', platform: 'TikTok', followers: 980000, category: 'Музыка', price: 1050, rating: 4.8, image: 'https://images.unsplash.com/photo-1522441815192-d9f0a76bdb42?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 13, name: 'Andrey Humor', platform: 'YouTube', followers: 420000, category: 'Юмор', price: 750, rating: 4.7, image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 14, name: 'Victoria Fashion', platform: 'Instagram', followers: 510000, category: 'Мода', price: 950, rating: 4.9, image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 15, name: 'Mikhail Auto', platform: 'YouTube', followers: 580000, category: 'Авто', price: 1000, rating: 4.8, image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 16, name: 'Sophia Coach', platform: 'TikTok', followers: 1100000, category: 'Спорт', price: 1250, rating: 4.9, image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 17, name: 'Boris Tech', platform: 'Telegram', followers: 270000, category: 'Технологии', price: 600, rating: 4.5, image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?ixlib=rb-4.0.3&w=400&h=400', verified: false },
+            { id: 18, name: 'Irina Gaming', platform: 'YouTube', followers: 860000, category: 'Игры', price: 1400, rating: 4.9, image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 19, name: 'Alex Music', platform: 'Instagram', followers: 340000, category: 'Музыка', price: 850, rating: 4.8, image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 20, name: 'Marina Food', platform: 'Instagram', followers: 420000, category: 'Кулинария', price: 700, rating: 4.7, image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 21, name: 'Maxim Travel', platform: 'YouTube', followers: 650000, category: 'Путешествия', price: 950, rating: 4.9, image: 'https://images.unsplash.com/photo-1520764185298-1b434c919abe?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 22, name: 'Katya Art', platform: 'Instagram', followers: 380000, category: 'Искусство', price: 800, rating: 4.8, image: 'https://images.unsplash.com/photo-1507214159519-287aeef31da5?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 23, name: 'Denis Science', platform: 'YouTube', followers: 550000, category: 'Образование', price: 900, rating: 4.7, image: 'https://images.unsplash.com/photo-1537278191042-cc3029b96d30?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+            { id: 24, name: 'Tanya Pets', platform: 'TikTok', followers: 890000, category: 'Животные', price: 750, rating: 4.8, image: 'https://images.unsplash.com/photo-1522441815192-d9f0a76bdb42?ixlib=rb-4.0.3&w=400&h=400', verified: true },
+        ];
+
+        let state = {
+            isDark: localStorage.getItem('theme') === 'dark',
+            lang: localStorage.getItem('lang') || 'ru',
+            search: '',
+            platform: '',
+            category: '',
+            maxPrice: 2000,
+            favorites: JSON.parse(localStorage.getItem('favorites') || '[]'),
+            showRegister: false,
+            role: null
+        };
+
+        function t(path) {
+            const keys = path.split('.');
+            let obj = translations[state.lang];
+            for (let key of keys) {
+                obj = obj[key] || path;
+            }
+            return obj;
+        }
+
+        function setLang(lang) {
+            state.lang = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+            render();
+        }
+
+        function toggleTheme() {
+            state.isDark = !state.isDark;
+            localStorage.setItem('theme', state.isDark ? 'dark' : 'light');
+            document.documentElement.classList.toggle('dark');
+            render();
+        }
+
+        function toggleFav(id) {
+            const idx = state.favorites.indexOf(id);
+            idx > -1 ? state.favorites.splice(idx, 1) : state.favorites.push(id);
+            localStorage.setItem('favorites', JSON.stringify(state.favorites));
+            render();
+        }
+
+        function getFiltered() {
+            return bloggers.filter(b => 
+                b.name.toLowerCase().includes(state.search.toLowerCase()) &&
+                (!state.platform || b.platform === state.platform) &&
+                (!state.category || b.category === state.category) &&
+                b.price <= state.maxPrice
+            ).sort((a, b) => b.rating - a.rating);
+        }
+
+        function register(e) {
+            e.preventDefault();
+            const form = new FormData(e.target);
+            const pass1 = form.get('password');
+            const pass2 = form.get('confirmPassword');
+            if (pass1 !== pass2) { alert('Пароли не совпадают!'); return; }
+            alert('✅ Спасибо за регистрацию!');
+            state.showRegister = false;
+            render();
+        }
+
+        function render() {
+            const filtered = getFiltered();
+            const platforms = ['Instagram', 'YouTube', 'TikTok', 'Telegram'];
+            const categories = ['Авто', 'Спорт', 'Игры', 'Технологии', 'Красота', 'Бизнес', 'Музыка', 'Юмор', 'Мода', 'Путешествия', 'Кулинария', 'Искусство', 'Образование', 'Животные', 'Лайфстайл'];
+            
+            const html = `
+                <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+                    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+                        <h1 class="text-3xl font-black gradient-snap">InfluenceHub</h1>
+                        <nav class="hidden md:flex gap-12">
+                            <a href="#hero" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.main')}</a>
+                            <a href="#benefits" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.benefits')}</a>
+                            <a href="#bloggers" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.bloggers')}</a>
+                            <a href="#about" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.about')}</a>
+                            <a href="#faq" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.faq')}</a>
+                            <a href="#contact" class="text-sm font-600 hover:text-yellow-400 transition">${t('header.contact')}</a>
+                        </nav>
+                        <div class="flex gap-3">
+                            <div class="flex gap-2 bg-gray-100 rounded-full p-1">
+                                <button onclick="setLang('ru')" class="px-4 py-1.5 text-xs font-700 rounded-full transition ${state.lang === 'ru' ? 'snap-yellow text-black' : 'text-gray-600'}">РУ</button>
+                                <button onclick="setLang('en')" class="px-4 py-1.5 text-xs font-700 rounded-full transition ${state.lang === 'en' ? 'snap-yellow text-black' : 'text-gray-600'}">EN</button>
+                                <button onclick="setLang('ro')" class="px-4 py-1.5 text-xs font-700 rounded-full transition ${state.lang === 'ro' ? 'snap-yellow text-black' : 'text-gray-600'}">RO</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                ${state.showRegister ? `
+                    <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+                        <div class="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl w-full max-w-md p-8 animate-slide-up my-8">
+                            <h2 class="text-3xl font-bold mb-6 gradient-text">${state.role === 'blogger' ? t('register.blogger') : t('register.advertiser')}</h2>
+                            <form onsubmit="register(event)" class="space-y-4">
+                                <input type="text" name="name" required placeholder="${t('register.name')}" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                                <input type="email" name="email" required placeholder="${t('register.email_field')}" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                                <input type="password" name="password" required minlength="6" placeholder="${t('register.password')}" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                                <input type="password" name="confirmPassword" required minlength="6" placeholder="${t('register.confirm')}" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                                <label class="flex items-center gap-2"><input type="checkbox" required /><span class="text-sm">${t('register.agree')}</span></label>
+                                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl">${t('register.submit')}</button>
+                            </form>
+                            <button onclick="state.showRegister=false; render()" class="w-full mt-4 text-gray-600">${t('register.close')}</button>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <section id="hero" class="py-24 bg-white">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                            <div class="text-left">
+                                <h2 class="text-7xl md:text-8xl font-black leading-tight mb-8 text-gray-900">${t('hero.title1')} <span class="gradient-snap">${t('hero.title2')}</span></h2>
+                                <p class="text-xl text-gray-600 mb-12 leading-relaxed">${t('hero.subtitle')}</p>
+                                <div class="flex gap-4 flex-wrap">
+                                    <button onclick="state.showRegister=true; state.role='blogger'; render()" class="snap-btn px-8 py-4 snap-yellow text-black font-900 text-lg hover:shadow-lg">${t('hero.btn1')}</button>
+                                    <button onclick="state.showRegister=true; state.role='advertiser'; render()" class="snap-btn px-8 py-4 bg-gray-100 text-black font-900 text-lg hover:bg-gray-200">${t('hero.btn2')}</button>
+                                </div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-yellow-50 to-white p-12 shadow-xl">
+                                <h3 class="text-3xl font-black mb-10 text-gray-900">📞 Контакты</h3>
+                                <div class="space-y-8">
+                                    <div>
+                                        <p class="text-xs font-700 text-gray-500 mb-3 uppercase tracking-wider">Телефон</p>
+                                        <a href="tel:+373123456789" class="text-2xl font-black text-gray-900 hover:text-yellow-500 transition">+373 (12) 345-67-89</a>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-700 text-gray-500 mb-3 uppercase tracking-wider">Telegram</p>
+                                        <a href="https://t.me/Gargylia_2" target="_blank" class="text-2xl font-black text-gray-900 hover:text-yellow-500 transition">@Gargylia_2</a>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-700 text-gray-500 mb-3 uppercase tracking-wider">Email</p>
+                                        <a href="mailto:bortastas9@gmail.com" class="text-2xl font-black text-gray-900 hover:text-yellow-500 transition">bortastas9@gmail.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-20 bg-gray-50">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                            <div class="text-center"><div class="text-6xl font-black gradient-snap mb-4">24+</div><p class="text-sm font-700 text-gray-600 uppercase tracking-wider">${t('stats.bloggers')}</p></div>
+                            <div class="text-center"><div class="text-6xl font-black gradient-snap mb-4">8M+</div><p class="text-sm font-700 text-gray-600 uppercase tracking-wider">${t('stats.followers')}</p></div>
+                            <div class="text-center"><div class="text-6xl font-black gradient-snap mb-4">15+</div><p class="text-sm font-700 text-gray-600 uppercase tracking-wider">${t('stats.categories')}</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="benefits" class="py-24 bg-white">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <h2 class="text-7xl font-black mb-16 text-center text-gray-900">✨ ${t('benefits.title')}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="snap-card bg-gradient-to-br from-blue-50 to-white p-8 border border-gray-100 hover:shadow-xl transition"><div class="text-5xl mb-6">🛡️</div><h4 class="font-black text-lg mb-3 text-gray-900">Проверено</h4><p class="text-sm text-gray-600">${t('benefits.checked')}</p></div>
+                            <div class="snap-card bg-gradient-to-br from-yellow-50 to-white p-8 border border-gray-100 hover:shadow-xl transition"><div class="text-5xl mb-6">⚡</div><h4 class="font-black text-lg mb-3 text-gray-900">Быстро</h4><p class="text-sm text-gray-600">${t('benefits.fast')}</p></div>
+                            <div class="snap-card bg-gradient-to-br from-green-50 to-white p-8 border border-gray-100 hover:shadow-xl transition"><div class="text-5xl mb-6">📊</div><h4 class="font-black text-lg mb-3 text-gray-900">Данные</h4><p class="text-sm text-gray-600">${t('benefits.stats')}</p></div>
+                            <div class="snap-card bg-gradient-to-br from-purple-50 to-white p-8 border border-gray-100 hover:shadow-xl transition"><div class="text-5xl mb-6">💬</div><h4 class="font-black text-lg mb-3 text-gray-900">Поддержка</h4><p class="text-sm text-gray-600">${t('benefits.support')}</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="bloggers" class="py-24 bg-gray-50">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <h2 class="text-7xl font-black mb-16 text-center gradient-snap">${t('bloggers_section.title')}</h2>
+                        <div class="space-y-6 mb-12">
+                            <input type="text" placeholder="🔍 ${t('bloggers_section.search')}" value="${state.search}" onkeyup="state.search=this.value; render()" class="w-full px-6 py-4 snap-card border-2 border-gray-200 bg-white text-lg font-600 focus:outline-none focus:border-yellow-400 transition" />
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <select onchange="state.platform=this.value; render()" class="px-6 py-4 snap-card border-2 border-gray-200 bg-white font-600 focus:outline-none focus:border-yellow-400 transition"><option value="">${t('bloggers_section.platform')}</option>${platforms.map(p => '<option value="'+p+'">'+p+'</option>').join('')}</select>
+                                <select onchange="state.category=this.value; render()" class="px-6 py-4 snap-card border-2 border-gray-200 bg-white font-600 focus:outline-none focus:border-yellow-400 transition"><option value="">${t('bloggers_section.category')}</option>${categories.map(c => '<option value="'+c+'">'+c+'</option>').join('')}</select>
+                                <div class="snap-card border-2 border-gray-200 bg-white p-4"><input type="range" min="100" max="2000" step="100" value="${state.maxPrice}" onchange="state.maxPrice=this.value; render()" class="w-full" /><div class="text-center text-sm font-700 text-gray-700 mt-2">$${state.maxPrice}</div></div>
+                                <button onclick="state.search=''; state.platform=''; state.category=''; state.maxPrice=2000; render()" class="snap-btn bg-gray-200 text-black font-900 hover:bg-gray-300">${t('bloggers_section.clear')}</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                            ${filtered.map((b, i) => `
+                                <div class="snap-card bg-white shadow-lg overflow-hidden hover:shadow-2xl transition hover:scale-105">
+                                    <div class="relative h-40 bg-gray-200"><img src="${b.image}" alt="${b.name}" class="w-full h-full object-cover hover:scale-110 transition" /><div class="absolute top-2 left-2 snap-yellow px-3 py-1 rounded-full text-xs font-900 text-black">${b.platform}</div><button onclick="toggleFav(${b.id})" class="absolute bottom-2 right-2 w-10 h-10 rounded-full ${state.favorites.includes(b.id) ? 'bg-red-500' : 'bg-white'} flex items-center justify-center text-lg shadow-lg hover:scale-110 transition">${state.favorites.includes(b.id) ? '❤️' : '🤍'}</button></div>
+                                    <div class="p-4"><h3 class="text-sm font-900 truncate text-gray-900">${b.name} ${b.verified ? '✅' : ''}</h3><p class="text-xs font-700 text-yellow-500 mb-3">${b.category}</p><div class="space-y-2 py-3 border-y border-gray-100 mb-3"><div class="flex justify-between text-xs font-700"><span>⭐ ${b.rating}</span><span class="text-gray-900">${b.followers >= 1000000 ? (b.followers/1000000).toFixed(1)+'M' : (b.followers/1000).toFixed(0)+'K'}</span></div></div><div class="text-2xl font-black gradient-snap mb-3">\$${b.price}</div><button onclick="alert('Контакт: ${b.name}')" class="w-full snap-btn snap-yellow text-black font-900 text-xs py-2">${t('bloggers_section.contact')}</button></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <section id="about" class="py-24 bg-white">
+                    <div class="max-w-6xl mx-auto px-6">
+                        <h2 class="text-7xl font-black gradient-snap mb-16 text-center">${t('about.title')}</h2>
+                        <div class="snap-card bg-gradient-to-br from-yellow-50 to-white p-12 border-2 border-gray-100">
+                            <p class="text-xl leading-relaxed mb-12 text-gray-800">${t('about.desc')}</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-12 border-t-2 border-gray-200">
+                                <div class="space-y-3">
+                                    <h3 class="text-2xl font-black text-gray-900">🎯 Миссия</h3>
+                                    <p class="text-base text-gray-700 font-500">Быстрый поиск идеальных инфлюенсеров для вашей кампании</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-2xl font-black text-gray-900">⚡ Скорость</h3>
+                                    <p class="text-base text-gray-700 font-500">Найдите партнёра за часы, а не недели</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-2xl font-black text-gray-900">📈 Результаты</h3>
+                                    <p class="text-base text-gray-700 font-500">ROI выше среднего по рынку на 340%</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-2xl font-black text-gray-900">🌍 15+ Ниш</h3>
+                                    <p class="text-base text-gray-700 font-500">От авто до кулинарии — найдёте своё</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-12 pt-12 border-t-2 border-gray-200">
+                                <div class="grid grid-cols-3 gap-6 text-center">
+                                    <div><div class="text-5xl font-black gradient-snap">98%</div><p class="text-sm font-700 text-gray-600 mt-3 uppercase tracking-wider">Остаются</p></div>
+                                    <div><div class="text-5xl font-black gradient-snap">24/7</div><p class="text-sm font-700 text-gray-600 mt-3 uppercase tracking-wider">Поддержка</p></div>
+                                    <div><div class="text-5xl font-black gradient-snap">100%</div><p class="text-sm font-700 text-gray-600 mt-3 uppercase tracking-wider">Проверка</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faq" class="py-24 bg-gray-50">
+                    <div class="max-w-4xl mx-auto px-6">
+                        <h2 class="text-7xl font-black mb-16 text-center">❓ ${t('faq.title')}</h2>
+                        <div class="space-y-6">
+                            <div class="snap-card bg-white border-2 border-gray-100 p-10 hover:shadow-xl transition"><h3 class="text-2xl font-black mb-6 text-gray-900">${t('faq.q1')}</h3><p class="text-lg text-gray-700 leading-relaxed">${t('faq.a1')}</p></div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-10 hover:shadow-xl transition"><h3 class="text-2xl font-black mb-6 text-gray-900">${t('faq.q2')}</h3><p class="text-lg text-gray-700 leading-relaxed">${t('faq.a2')}</p></div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-10 hover:shadow-xl transition"><h3 class="text-2xl font-black mb-6 text-gray-900">${t('faq.q3')}</h3><p class="text-lg text-gray-700 leading-relaxed">${t('faq.a3')}</p></div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-10 hover:shadow-xl transition"><h3 class="text-2xl font-black mb-6 text-gray-900">${t('faq.q4')}</h3><p class="text-lg text-gray-700 leading-relaxed">${t('faq.a4')}</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="features" class="py-24 bg-white">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <h2 class="text-7xl font-black mb-16 text-center gradient-snap">🚀 Функции</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="snap-card bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">🤖</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">AI-Менеджер</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">Автоматические ответы инфлюенсерам. Экономия времени на переписку.</p>
+                                <div class="text-sm font-900 text-blue-600">✓ Live Chat</div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-green-50 to-white border-2 border-green-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">📊</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">Аналитика</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">Реальная статистика: просмотры, лайки, вовлечение. 30 дней истории.</p>
+                                <div class="text-sm font-900 text-green-600">✓ Графики & Метрики</div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-purple-50 to-white border-2 border-purple-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">📅</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">Планирование</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">Контент на Instagram, YouTube, TikTok в одном месте.</p>
+                                <div class="text-sm font-900 text-purple-600">✓ Календарь Постов</div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">⭐</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">Рейтинги</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">Система оценок и отзывов. Лучшие инфлюенсеры в категории.</p>
+                                <div class="text-sm font-900 text-orange-600">✓ Топ Блогеров</div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-pink-50 to-white border-2 border-pink-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">❤️</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">Избранное</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">Сохраняйте инфлюенсеров. Быстрый доступ к партнерам.</p>
+                                <div class="text-sm font-900 text-pink-600">✓ Мои Избранные</div>
+                            </div>
+                            <div class="snap-card bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 p-8 hover:shadow-xl transition">
+                                <div class="text-5xl mb-6">🔐</div>
+                                <h3 class="text-2xl font-black mb-4 text-gray-900">Безопасность</h3>
+                                <p class="text-gray-700 mb-6 leading-relaxed">JWT токены, зашифрованные пароли, защита от атак.</p>
+                                <div class="text-sm font-900 text-indigo-600">✓ Verified Partners</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tech-stack" class="py-24 bg-gray-50">
+                    <div class="max-w-7xl mx-auto px-6">
+                        <h2 class="text-7xl font-black mb-16 text-center gradient-snap">💻 Технологии</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="snap-card bg-white border-2 border-gray-100 p-8 hover:shadow-xl transition">
+                                <h4 class="font-black text-2xl mb-6 text-gray-900">🔥 Backend</h4>
+                                <ul class="text-sm space-y-3 text-gray-700 font-600">
+                                    <li>✅ Node.js + Express</li>
+                                    <li>✅ PostgreSQL</li>
+                                    <li>✅ JWT Auth</li>
+                                    <li>✅ WebSocket</li>
+                                    <li>✅ Helmet Security</li>
+                                </ul>
+                            </div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-8 hover:shadow-xl transition">
+                                <h4 class="font-black text-2xl mb-6 text-gray-900">⚛️ Frontend</h4>
+                                <ul class="text-sm space-y-3 text-gray-700 font-600">
+                                    <li>✅ React 18</li>
+                                    <li>✅ Tailwind CSS</li>
+                                    <li>✅ React Router</li>
+                                    <li>✅ Responsive Design</li>
+                                    <li>✅ Modern UI</li>
+                                </ul>
+                            </div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-8 hover:shadow-xl transition">
+                                <h4 class="font-black text-2xl mb-6 text-gray-900">📱 Mobile</h4>
+                                <ul class="text-sm space-y-3 text-gray-700 font-600">
+                                    <li>✅ React Native</li>
+                                    <li>✅ iOS & Android</li>
+                                    <li>✅ Bottom Navigation</li>
+                                    <li>✅ Native Styling</li>
+                                    <li>✅ Real-time Updates</li>
+                                </ul>
+                            </div>
+                            <div class="snap-card bg-white border-2 border-gray-100 p-8 hover:shadow-xl transition">
+                                <h4 class="font-black text-2xl mb-6 text-gray-900">🐳 DevOps</h4>
+                                <ul class="text-sm space-y-3 text-gray-700 font-600">
+                                    <li>✅ Docker</li>
+                                    <li>✅ Docker Compose</li>
+                                    <li>✅ GitHub Actions</li>
+                                    <li>✅ CI/CD Pipeline</li>
+                                    <li>✅ Testing & Logs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contact" class="py-20 bg-white dark:bg-gray-950">
+                    <div class="max-w-4xl mx-auto px-4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h2 class="text-5xl font-bold gradient-text mb-6">Ваш инфлюенсер отвечает САМ — 24/7</h2>
+                                <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">AI-менеджер отвечает в Direct, консультирует клиентов и закрывает заявки — пока вы занимаетесь творчеством.</p>
+                                <div class="flex gap-4 flex-wrap">
+                                    <button onclick="state.showRegister=true; state.role='blogger'; render()" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl">${t('hero.btn1')}</button>
+                                    <button onclick="state.showRegister=true; state.role='advertiser'; render()" class="px-8 py-4 border-2 border-blue-600 text-blue-600 dark:text-blue-400 font-bold rounded-2xl">${t('hero.btn2')}</button>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-3xl p-6 space-y-4">
+                                <div class="flex items-center justify-between pb-4 border-b border-gray-700">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-orange-500"></div>
+                                        <div>
+                                            <h3 class="font-bold text-white">Клиент</h3>
+                                            <p class="text-xs text-green-400">● online</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4 max-h-80 overflow-y-auto">
+                                    <div class="flex justify-end"><div class="bg-purple-600 rounded-3xl rounded-tr-none px-5 py-3 max-w-xs"><p class="text-white text-sm">Сколько стоит страйка?</p></div></div>
+                                    <div class="flex justify-start"><div class="bg-gray-700 rounded-3xl rounded-tl-none px-5 py-3 max-w-xs"><p class="text-gray-200 text-sm">Минимальная стоимость страйки у меня \$500. Зависит от характеристик вашего продукта.</p><div class="flex items-center gap-1 mt-2 text-xs text-gray-400">✨ AI • 1 сек</div></div></div>
+                                    <div class="flex justify-end"><div class="bg-purple-600 rounded-3xl rounded-tr-none px-5 py-3 max-w-xs"><p class="text-white text-sm">Есть время сегодня в 19:30?</p></div></div>
+                                    <div class="flex justify-start"><div class="bg-gray-700 rounded-3xl rounded-tl-none px-5 py-3 max-w-xs"><p class="text-gray-200 text-sm">Отлично! Запись вас на сегодня, 18:30. Напомню за 2 часа 🔔</p><div class="flex items-center gap-1 mt-2 text-xs text-gray-400">✨ AI • 1 сек</div></div></div>
+                                </div>
+                                <div class="flex gap-2 pt-4 border-t border-gray-700">
+                                    <input type="text" placeholder="Написать сообщение..." class="flex-1 bg-gray-700 rounded-full px-4 py-2 text-white placeholder-gray-500 text-sm focus:outline-none" />
+                                    <button class="bg-blue-600 hover:bg-blue-700 rounded-full p-2 text-white">↑</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="bg-gray-100 dark:bg-gray-900 border-t py-12 px-4"><div class="max-w-7xl mx-auto text-center text-gray-600 dark:text-gray-400"><p>${t('footer')}</p></div></footer>
+            `;
+
+            document.getElementById('app').innerHTML = html;
+        }
+
+        if (state.isDark) document.documentElement.classList.add('dark');
+        render();
+    </script>
+</body>
+</html>
+

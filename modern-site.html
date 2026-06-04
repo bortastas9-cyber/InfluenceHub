@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfluenceHub - AI Platform для Инфлюенсеров</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+        }
+
+        .glass-morphism {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .animated-gradient {
+            background: linear-gradient(45deg, #3b82f6, #1e40af, #3b82f6);
+            background-size: 300% 300%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gradient">✨ InfluenceHub</div>
+            <div class="flex gap-8 items-center">
+                <button onclick="document.getElementById('features').scrollIntoView({ behavior: 'smooth' })" class="hover:text-blue-400 transition">Функции</button>
+                <button onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' })" class="hover:text-blue-400 transition">Цены</button>
+                <button class="gradient-button px-6 py-2 rounded-lg text-white">Войти</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Text -->
+            <div class="space-y-8">
+                <div>
+                    <h1 class="section-title">
+                        Ваш инфлюенсер отвечает
+                        <span class="text-gradient"> AI за вас</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mt-6 leading-relaxed">
+                        Автоматизируйте общение с клиентами. AI-менеджер отвечает на запросы инстантно, анализирует предложения и управляет расписанием контента.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="gradient-button px-8 py-4 rounded-lg text-white text-lg hover:shadow-2xl">
+                        <i class="fas fa-rocket mr-2"></i> Начать Бесплатно
+                    </button>
+                    <button class="px-8 py-4 rounded-lg border border-blue-400 text-blue-400 hover:bg-blue-400/10 transition text-lg">
+                        <i class="fas fa-play mr-2"></i> Смотреть Демо
+                    </button>
+                </div>
+
+                <div class="flex gap-12 pt-8 border-t border-gray-700">
+                    <div>
+                        <div class="text-3xl font-bold text-gradient">24+</div>
+                        <p class="text-gray-400">Верифицированных блогеров</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gradient">8M+</div>
+                        <p class="text-gray-400">Активной аудитории</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gradient">15+</div>
+                        <p class="text-gray-400">Категорий контента</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Contact Card -->
+            <div class="relative">
+                <div class="animated-gradient rounded-3xl p-1 relative">
+                    <div class="bg-slate-900 rounded-3xl p-8 space-y-6">
+                        <div class="text-center">
+                            <div class="inline-block bg-blue-500/20 px-4 py-2 rounded-full text-blue-400 text-sm font-semibold mb-4">
+                                ✨ Готовы к запуску
+                            </div>
+                            <h3 class="text-2xl font-bold mt-4">Свяжитесь с нами</h3>
+                            <p class="text-gray-400 text-sm mt-2">Получите доступ за 5 минут</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Phone -->
+                            <div class="glass-morphism rounded-2xl p-4 hover:bg-blue-500/10 transition cursor-pointer">
+                                <a href="tel:+373123456789" class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                        <i class="fas fa-phone text-blue-400"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-gray-400 text-sm">Телефон</p>
+                                        <p class="text-white font-semibold">+373 (12) 345-67-89</p>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Telegram -->
+                            <div class="glass-morphism rounded-2xl p-4 hover:bg-blue-500/10 transition cursor-pointer">
+                                <a href="https://t.me/Gargylia_2" target="_blank" class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-400/20 flex items-center justify-center">
+                                        <i class="fab fa-telegram text-blue-300"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-gray-400 text-sm">Telegram</p>
+                                        <p class="text-white font-semibold">@Gargylia_2</p>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="glass-morphism rounded-2xl p-4 hover:bg-blue-500/10 transition cursor-pointer">
+                                <a href="mailto:bortastas9@gmail.com" class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                                        <i class="fas fa-envelope text-cyan-400"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-gray-400 text-sm">Email</p>
+                                        <p class="text-white font-semibold">bortastas9@gmail.com</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <button class="w-full gradient-button py-3 rounded-xl text-white font-semibold">
+                            <i class="fas fa-arrow-right mr-2"></i> Написать нам
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="section-title gradient-text">Мощные функции</h2>
+                <p class="text-gray-400 text-xl">Все что нужно для успешного сотрудничества</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">🤖</div>
+                    <h3 class="text-2xl font-bold">AI-Менеджер</h3>
+                    <p class="text-gray-400">Автоматические ответы на запросы. AI анализирует предложения и отвечает за вас 24/7</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs">Live Chat</span>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs">Smart Response</span>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">📊</div>
+                    <h3 class="text-2xl font-bold">Реальная Аналитика</h3>
+                    <p class="text-gray-400">Просмотры, лайки, комментарии в реальном времени. Графики роста и анализ вовлечения</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs">Real-time</span>
+                        <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs">30 дней</span>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">📅</div>
+                    <h3 class="text-2xl font-bold">Планирование Постов</h3>
+                    <p class="text-gray-400">Расписание контента на Instagram, YouTube, TikTok, Telegram в одном календаре</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs">4 платформы</span>
+                        <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs">Calendar</span>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">⭐</div>
+                    <h3 class="text-2xl font-bold">Рейтинги & Рекомендации</h3>
+                    <p class="text-gray-400">Система оценок от клиентов. Топ инфлюенсеров в каждой категории</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs">1-5 звезд</span>
+                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs">Топ 24+</span>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">❤️</div>
+                    <h3 class="text-2xl font-bold">Избранные</h3>
+                    <p class="text-gray-400">Сохраняйте интересных инфлюенсеров. Быстрый доступ к партнерам</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs">Save</span>
+                        <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs">Quick Access</span>
+                    </div>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card-hover glass-morphism rounded-2xl p-8 space-y-4">
+                    <div class="text-4xl">🔐</div>
+                    <h3 class="text-2xl font-bold">Максимальная Безопасность</h3>
+                    <p class="text-gray-400">JWT токены, зашифрованные пароли, защита от атак. Enterprise-grade security</p>
+                    <div class="flex gap-2 flex-wrap pt-4">
+                        <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs">Helmet.js</span>
+                        <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="section-title gradient-text">Современный Стек</h2>
+                <p class="text-gray-400 text-xl">Технологии будущего</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">⚡</div>
+                    <h4 class="font-bold">Node.js<br>Express</h4>
+                    <p class="text-sm text-gray-400">Backend API</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">⚛️</div>
+                    <h4 class="font-bold">React<br>Tailwind</h4>
+                    <p class="text-sm text-gray-400">Frontend Web</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">📱</div>
+                    <h4 class="font-bold">React<br>Native</h4>
+                    <p class="text-sm text-gray-400">Mobile App</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">🐳</div>
+                    <h4 class="font-bold">Docker<br>Compose</h4>
+                    <p class="text-sm text-gray-400">DevOps</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">🗄️</div>
+                    <h4 class="font-bold">PostgreSQL<br>Redis</h4>
+                    <p class="text-sm text-gray-400">Database</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">🧪</div>
+                    <h4 class="font-bold">Jest<br>Supertest</h4>
+                    <p class="text-sm text-gray-400">Testing</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">⚙️</div>
+                    <h4 class="font-bold">GitHub<br>Actions</h4>
+                    <p class="text-sm text-gray-400">CI/CD</p>
+                </div>
+                <div class="glass-morphism rounded-2xl p-6 text-center space-y-4 card-hover">
+                    <div class="text-4xl">📚</div>
+                    <h4 class="font-bold">Swagger<br>Winston</h4>
+                    <p class="text-sm text-gray-400">Docs & Logs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="section-title gradient-text">Просто и Прозрачно</h2>
+                <p class="text-gray-400 text-xl">Без скрытых платежей</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Starter -->
+                <div class="glass-morphism rounded-2xl p-8 space-y-6 hover:scale-105 transition">
+                    <h3 class="text-2xl font-bold">Бесплатно</h3>
+                    <div class="text-4xl font-bold">$0<span class="text-lg">/месяц</span></div>
+                    <ul class="space-y-3 text-gray-300">
+                        <li>✓ Доступ к каталогу</li>
+                        <li>✓ 5 сообщений AI</li>
+                        <li>✓ Базовая аналитика</li>
+                        <li>✗ Планирование контента</li>
+                    </ul>
+                    <button class="w-full border border-blue-400 text-blue-400 py-3 rounded-lg hover:bg-blue-400/10">Начать</button>
+                </div>
+
+                <!-- Pro (Featured) -->
+                <div class="glass-morphism rounded-2xl p-8 space-y-6 border border-blue-500 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 px-4 py-1 rounded-full text-sm font-bold">POPULAR</div>
+                    <h3 class="text-2xl font-bold">Профессиональный</h3>
+                    <div class="text-4xl font-bold text-gradient">$29<span class="text-lg">/месяц</span></div>
+                    <ul class="space-y-3 text-gray-300">
+                        <li>✓ Все в Бесплатном</li>
+                        <li>✓ Неограниченные сообщения AI</li>
+                        <li>✓ Полная аналитика</li>
+                        <li>✓ Планирование 3 платформ</li>
+                    </ul>
+                    <button class="w-full gradient-button text-white py-3 rounded-lg">Выбрать План</button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="glass-morphism rounded-2xl p-8 space-y-6 hover:scale-105 transition">
+                    <h3 class="text-2xl font-bold">Entreprise</h3>
+                    <div class="text-4xl font-bold">Свой<span class="text-lg">/месяц</span></div>
+                    <ul class="space-y-3 text-gray-300">
+                        <li>✓ Все в Профессиональном</li>
+                        <li>✓ Приоритетная поддержка</li>
+                        <li>✓ API доступ</li>
+                        <li>✓ Отдельный аккаунт менеджер</li>
+                    </ul>
+                    <button class="w-full border border-blue-400 text-blue-400 py-3 rounded-lg hover:bg-blue-400/10">Связаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <h2 class="section-title gradient-text">Готовы начать?</h2>
+            <p class="text-xl text-gray-400">Присоединитесь к 24+ верифицированным инфлюенсерам сегодня</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="gradient-button px-10 py-4 rounded-lg text-white text-lg">
+                    Начать Бесплатно
+                </button>
+                <button class="px-10 py-4 rounded-lg border border-blue-400 text-blue-400 hover:bg-blue-400/10 text-lg">
+                    Смотреть Демо
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-700 py-12 px-6">
+        <div class="max-w-7xl mx-auto text-center text-gray-400">
+            <p>© 2026 InfluenceHub Moldova. Платформа для успешного сотрудничества с инфлюенсерами.</p>
+        </div>
+    </footer>
+</body>
+</html>
